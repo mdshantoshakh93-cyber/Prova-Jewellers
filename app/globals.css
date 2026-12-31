@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-ivory text-ink font-sans font-light;
+}
+h1,
+h2 {
+  letter-spacing: -0.01em;
+}
+.arch {
+  border-radius: 999px 999px 0 0;
+  outline: 1px solid #a8843f;
+  outline-offset: 8px;
+}
+h1,
+h2,
+h3 {
+  @apply font-serif;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 bg-ink text-ivory px-6 py-3 text-sm transition hover:bg-gold disabled:opacity-40 cursor-pointer;
+  }
+  .btn2 {
+    @apply btn bg-transparent text-ink border border-ink hover:bg-ink hover:text-ivory;
+  }
+  .wrap {
+    @apply max-w-7xl mx-auto px-5;
+  }
+  .sec {
+    @apply wrap py-14 md:py-20;
+  }
+  .field {
+    @apply w-full border border-champagne bg-white px-3 py-3 text-sm focus:border-gold focus:outline-none;
+  }
+}
+
+/* Prevent page scroll chaining when native modal dialogs are open */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+:focus-visible {
+  outline: 2px solid #a8843f;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

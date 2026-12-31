@@ -1,0 +1,3 @@
+"use client";
+import {store} from "@/data/products";
+export default function Newsletter(){return <form className="sec max-w-xl text-center" onSubmit={e=>{e.preventDefault();const v=new FormData(e.currentTarget).get("email");location.href=`mailto:${store.email}?subject=Newsletter signup&body=Please add ${v}`}}><h2 className="text-3xl mb-4">Join our newsletter</h2><div className="flex gap-2"><input name="email" type="email" required aria-label="Email" placeholder="Your email" className="field"/><button className="btn">Sign up</button></div><p className="text-xs mt-2">Opens your email app to send the request.</p></form>}

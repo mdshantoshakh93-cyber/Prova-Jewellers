@@ -1,0 +1,1 @@
+import Link from "next/link";export default function N(){return <section className="sec"><h1 className="text-4xl mb-6">We couldn’t find that page</h1><Link href="/shop" className="btn">Shop jewellery</Link></section>}
